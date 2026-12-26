@@ -285,7 +285,9 @@ jobs:
           cat <<EOF > "${PKG_DIR}/DEBIAN/postinst"
           #!/bin/sh
           set -e
-          getent group | grep -q ${{ env.PROJECT_NAME}} || useradd --system --no-create-home ${{ env.PROJECT_NAME }}
+          getent passwd ${{ env.PROJECT_NAME}} >/dev/null || \
+            useradd -r -g ${{ env.PROJECT_NAME}} -d /etc/${{ env.PROJECT_NAME}} -s /sbin/nologin \
+            -c "Zitadel service account" ${{ env.PROJECT_NAME}}
           test -d /run/systemd/system && systemctl daemon-reload
           test -d /run/systemd/system && systemctl enable ${{ env.PROJECT_NAME }}.service
           test -d /run/systemd/system && systemctl restart ${{ env.PROJECT_NAME }}.service

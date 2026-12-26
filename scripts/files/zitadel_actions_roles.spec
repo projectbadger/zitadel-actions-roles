@@ -70,14 +70,14 @@ install -m 750 %{src_bin} %{buildroot}/%{_bindir}/%{name}
 chown -R %{serviceuser} %{gs_logdir}
 chown root:%{serviceuser} %{gs_confdir}/config.yml
 chown -R root:%{serviceuser} %{_bindir}/%{name}
-/usr/bin/systemctl daemon-reload
-/usr/bin/systemctl enable %{name}.service
-/usr/bin/systemctl start %{name}.service
+test -d /run/systemd/system && /usr/bin/systemctl daemon-reload
+test -d /run/systemd/system && /usr/bin/systemctl enable %{name}.service
+test -d /run/systemd/system && /usr/bin/systemctl start %{name}.service
 
 %postun
 # Stop service
-/usr/bin/systemctl stop %{name}.service
-/usr/bin/systemctl disable %{name}.service
+test -d /run/systemd/system && /usr/bin/systemctl stop %{name}.service
+test -d /run/systemd/system && /usr/bin/systemctl disable %{name}.service
 
 $clean
 rm -rf %{buildroot}
