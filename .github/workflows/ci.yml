@@ -289,9 +289,9 @@ jobs:
           getent passwd ${{ env.PROJECT_NAME}} >/dev/null || \
             useradd -r -g ${{ env.PROJECT_NAME}} -d /etc/${{ env.PROJECT_NAME}} -s /sbin/nologin \
             -c "Zitadel service account" ${{ env.PROJECT_NAME}}
-          test -d /run/systemd/system && systemctl daemon-reload
-          test -d /run/systemd/system && systemctl enable ${{ env.PROJECT_NAME }}.service
-          test -d /run/systemd/system && systemctl restart ${{ env.PROJECT_NAME }}.service
+          if [ -d /run/systemd/system ]; then systemctl daemon-reload; fi
+          if [ -d /run/systemd/system ]; then  systemctl enable ${{ env.PROJECT_NAME }}.service; fi
+          if [ -d /run/systemd/system ]; then systemctl restart ${{ env.PROJECT_NAME }}.service; fi
           EOF
           chmod 755 "${PKG_DIR}/DEBIAN/postinst"
 
@@ -300,8 +300,8 @@ jobs:
           #!/bin/sh
           set -e
           if [ "\$1" = "remove" ]; then
-            test -d /run/systemd/system && systemctl stop ${{ env.PROJECT_NAME }}.service || true
-            test -d /run/systemd/system && systemctl disable ${{ env.PROJECT_NAME }}.service || true
+            if [ -d /run/systemd/system ]; then /run/systemd/system && systemctl stop ${{ env.PROJECT_NAME }}.service; fi
+            if [ -d /run/systemd/system ]; then systemctl disable ${{ env.PROJECT_NAME }}.service; fi
           fi
           EOF
           chmod 755 "${PKG_DIR}/DEBIAN/prerm"
@@ -311,6 +311,7 @@ jobs:
           ls -lh
           cat ${PKG_DIR}/etc/${{ env.PROJECT_NAME }}/config.yml
           cat ${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service
+          cat "${PKG_DIR}/DEBIAN/postinst"
 
       - name: Upload .deb artifact
         uses: actions/upload-artifact@v4
