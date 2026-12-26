@@ -234,6 +234,10 @@ jobs:
           name: rpms-rhel9
           path: release-assets
 
+      - name: remove manifests
+        run: |
+          rm -f release-assets/*.manifest
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
