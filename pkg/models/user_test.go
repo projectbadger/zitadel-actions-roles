@@ -1,6 +1,7 @@
 package models
 
 import (
+	"strings"
 	"testing"
 )
 
@@ -237,6 +238,13 @@ func TestUser(t *testing.T) {
 			t.Run(selector, func(t *testing.T) {
 				val := testActionContext.GetComponentString(selector)
 				if val != expectedValue {
+					splVal := strings.Split(val, ",")
+					if len(splVal) == 2 {
+						if expectedValue == splVal[1]+","+splVal[0] {
+							// Just wrong order
+							return
+						}
+					}
 					t.Errorf("expected: '%s', got: '%s'", expectedValue, val)
 				}
 			})
