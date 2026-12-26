@@ -129,7 +129,7 @@ jobs:
       - name: Build RPM package
         run: |
           WORKSPACE_DIR="$PWD"
-          chmod +x zitadel-actions-roles-*
+          chmod +x ${{ env.PROJECT_NAME }}-*
           cp scripts/files/zitadel_actions_roles.spec .
 
           if [[ "${{ github.ref }}" != refs/tags/* ]]; then
@@ -286,17 +286,17 @@ jobs:
           #!/bin/sh
           set -e
 
-          getent group zitadel-actions-roles >/dev/null || groupadd -r zitadel-actions-roles
-          getent passwd zitadel-actions-roles >/dev/null || useradd -r -g zitadel-actions-roles -d /etc/zitadel-actions-roles -s /sbin/nologin -c "Zitadel service account" zitadel-actions-roles
+          getent group ${{ env.PROJECT_NAME }} >/dev/null || groupadd -r ${{ env.PROJECT_NAME }}
+          getent passwd ${{ env.PROJECT_NAME }} >/dev/null || useradd -r -g ${{ env.PROJECT_NAME }} -d /etc/${{ env.PROJECT_NAME }} -s /sbin/nologin -c "Zitadel service account" ${{ env.PROJECT_NAME }}
 
           if command -v systemctl >/dev/null 2>&1; then
               # Enabling works offline/in containers without a running systemd daemon
-              systemctl enable zitadel-actions-roles.service || true
+              systemctl enable ${{ env.PROJECT_NAME }}.service || true
 
               # Only reload and restart if systemd is actually running (PID 1)
               if [ -d /run/systemd/system ]; then
                   systemctl daemon-reload
-                  systemctl restart zitadel-actions-roles.service
+                  systemctl restart ${{ env.PROJECT_NAME }}.service
               fi
           fi
           EOF
