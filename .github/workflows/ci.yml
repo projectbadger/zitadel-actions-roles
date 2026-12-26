@@ -305,9 +305,8 @@ jobs:
           # 8. Build the .deb package
           dpkg-deb --build --root-owner-group "${PKG_DIR}"
           ls -lh
-          ls -lh ${PKG_DIR}
-          cat /etc/${{ env.PROJECT_NAME }}/config.yml
-          cat /etc/systemd/system/${{ env.PROJECT_NAME }}.service
+          cat ${PKG_DIR}/etc/${{ env.PROJECT_NAME }}/config.yml
+          cat ${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service
 
       - name: Upload .deb artifact
         uses: actions/upload-artifact@v4
