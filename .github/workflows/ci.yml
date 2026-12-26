@@ -212,9 +212,9 @@ jobs:
 
   build-and-package:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write # Needed only if attaching .deb to GitHub Releases
-
+    strategy:
+      matrix:
+        platform_arch: ['amd64', 'arm64']
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -239,7 +239,7 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.VERSION }}
         run: |
-          PKG_DIR="${{ env.PROJECT_NAME }}_${VERSION}_amd64"
+          PKG_DIR="${{ env.PROJECT_NAME }}_${VERSION}_${{ matrix.platform_arch }}"
 
           # 1. Create standard Debian directory layout
           mkdir -p "${PKG_DIR}/DEBIAN"
@@ -263,7 +263,7 @@ jobs:
           Version: ${VERSION}
           Section: utils
           Priority: optional
-          Architecture: amd64
+          Architecture: ${{ matrix.platform_arch }}
           Maintainer: DevOps Team <devops@example.com>
           Description: My custom background service
           EOF
