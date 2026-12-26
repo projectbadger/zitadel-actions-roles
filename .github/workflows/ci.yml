@@ -285,6 +285,7 @@ jobs:
           cat <<EOF > "${PKG_DIR}/DEBIAN/postinst"
           #!/bin/sh
           set -e
+          getent group ${{ env.PROJECT_NAME}} >/dev/null || groupadd -r ${{ env.PROJECT_NAME}}
           getent passwd ${{ env.PROJECT_NAME}} >/dev/null || \
             useradd -r -g ${{ env.PROJECT_NAME}} -d /etc/${{ env.PROJECT_NAME}} -s /sbin/nologin \
             -c "Zitadel service account" ${{ env.PROJECT_NAME}}
