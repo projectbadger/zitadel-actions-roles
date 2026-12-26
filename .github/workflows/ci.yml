@@ -285,9 +285,10 @@ jobs:
           cat <<EOF > "${PKG_DIR}/DEBIAN/postinst"
           #!/bin/sh
           set -e
-          systemctl daemon-reload
-          systemctl enable ${{ env.PROJECT_NAME }}.service
-          systemctl restart ${{ env.PROJECT_NAME }}.service
+          getent group | grep -q ${{ env.PROJECT_NAME}} || useradd --system --no-create-home ${{ env.PROJECT_NAME }}
+          test -d /run/systemd/system && systemctl daemon-reload
+          test -d /run/systemd/system && systemctl enable ${{ env.PROJECT_NAME }}.service
+          test -d /run/systemd/system && systemctl restart ${{ env.PROJECT_NAME }}.service
           EOF
           chmod 755 "${PKG_DIR}/DEBIAN/postinst"
 
@@ -296,8 +297,8 @@ jobs:
           #!/bin/sh
           set -e
           if [ "\$1" = "remove" ]; then
-            systemctl stop ${{ env.PROJECT_NAME }}.service || true
-            systemctl disable ${{ env.PROJECT_NAME }}.service || true
+            test -d /run/systemd/system && systemctl stop ${{ env.PROJECT_NAME }}.service || true
+            test -d /run/systemd/system && systemctl disable ${{ env.PROJECT_NAME }}.service || true
           fi
           EOF
           chmod 755 "${PKG_DIR}/DEBIAN/prerm"
