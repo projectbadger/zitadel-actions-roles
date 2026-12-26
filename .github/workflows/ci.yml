@@ -341,12 +341,9 @@ jobs:
           for deb in ./debs/*.deb; do
             apt -o Debug::pkgProblemResolver=true install -y "$deb"
           done
-          test -f /usr/bin/${{ env.PROJECT_NAME }}
           ls -lh /usr/bin/${{ env.PROJECT_NAME }}
-          test -f /etc/${{ env.PROJECT_NAME }}/config.yml
           cat /etc/${{ env.PROJECT_NAME }}/config.yml
-          test -f /usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service
-          cat /usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service
+          test -f /usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service && cat /usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service
 
   release:
     name: Create GitHub Release
