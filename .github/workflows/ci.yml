@@ -249,23 +249,23 @@ jobs:
           mkdir -p "${PKG_DIR}/DEBIAN"
           mkdir -p "${PKG_DIR}/usr/bin"
           mkdir -p "${PKG_DIR}/etc/${{ env.PROJECT_NAME }}"
-          mkdir -p "${PKG_DIR}/etc/systemd/system"
+          mkdir -p "${PKG_DIR}/usr/lib/systemd/system"
 
           # 2. Copy binary, config, and service files
           cp "${{ env.PROJECT_NAME }}-linux-${{ matrix.platform_arch }}" "${PKG_DIR}/usr/bin/${{ env.PROJECT_NAME }}"
           cp scripts/files/config.example.yml "${PKG_DIR}/etc/${{ env.PROJECT_NAME }}/config.yml"
-          cp "scripts/files/${{ env.PROJECT_NAME }}.service" "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
+          cp "scripts/files/${{ env.PROJECT_NAME }}.service" "${PKG_DIR}/usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service"
 
-          sed -i 's*__CONFIG_FILE__*/etc/${{ env.PROJECT_NAME }}/config.yml*' "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
-          sed -i 's*__BIN_FILE__*/usr/bin/${{ env.PROJECT_NAME }}*' "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
-          sed -i "s*__DESCRIPTION__*${PKG_DESC}*" "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
-          sed -i 's*__SERVICE_USER__*${{ env.PROJECT_NAME }}*' "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
-          sed -i 's*__SERVICE_GROUP__*${{ env.PROJECT_NAME }}*' "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
+          sed -i 's*__CONFIG_FILE__*/etc/${{ env.PROJECT_NAME }}/config.yml*' "${PKG_DIR}/usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service"
+          sed -i 's*__BIN_FILE__*/usr/bin/${{ env.PROJECT_NAME }}*' "${PKG_DIR}/usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service"
+          sed -i "s*__DESCRIPTION__*${PKG_DESC}*" "${PKG_DIR}/usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service"
+          sed -i 's*__SERVICE_USER__*${{ env.PROJECT_NAME }}*' "${PKG_DIR}/usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service"
+          sed -i 's*__SERVICE_GROUP__*${{ env.PROJECT_NAME }}*' "${PKG_DIR}/usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service"
 
           # 3. Set strict file permissions
           chmod 755 "${PKG_DIR}/usr/bin/${{ env.PROJECT_NAME }}"
           chmod 640 "${PKG_DIR}/etc/${{ env.PROJECT_NAME }}/config.yml"
-          chmod 644 "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
+          chmod 644 "${PKG_DIR}/usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service"
 
           # 4. Generate DEBIAN/control metadata
           cat <<EOF > "${PKG_DIR}/DEBIAN/control"
@@ -289,9 +289,9 @@ jobs:
           getent passwd ${{ env.PROJECT_NAME}} >/dev/null || \
             useradd -r -g ${{ env.PROJECT_NAME}} -d /etc/${{ env.PROJECT_NAME}} -s /sbin/nologin \
             -c "Zitadel service account" ${{ env.PROJECT_NAME}}
-          if [ -d /run/systemd/system ]; then systemctl daemon-reload; fi
-          if [ -d /run/systemd/system ]; then  systemctl enable ${{ env.PROJECT_NAME }}.service; fi
-          if [ -d /run/systemd/system ]; then systemctl restart ${{ env.PROJECT_NAME }}.service; fi
+          if [ -d /usr/lib/systemd/system ]; then systemctl daemon-reload; fi
+          if [ -d /usr/lib/systemd/system ]; then  systemctl enable ${{ env.PROJECT_NAME }}.service; fi
+          if [ -d /usr/lib/systemd/system ]; then systemctl restart ${{ env.PROJECT_NAME }}.service; fi
           EOF
           chmod 755 "${PKG_DIR}/DEBIAN/postinst"
 
@@ -310,7 +310,7 @@ jobs:
           dpkg-deb --build --root-owner-group "${PKG_DIR}"
           ls -lh
           cat ${PKG_DIR}/etc/${{ env.PROJECT_NAME }}/config.yml
-          cat ${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service
+          cat ${PKG_DIR}/usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service
           cat "${PKG_DIR}/DEBIAN/postinst"
 
       - name: Upload .deb artifact
