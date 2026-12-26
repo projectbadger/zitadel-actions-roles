@@ -1,6 +1,6 @@
 # Zitadel Actions - Roles
 
-![Coverage](https://shields.io<YOUR_GITHUB_USER>/<YOUR_GIST_ID>/raw/coverage.json)
+![Coverage](https://shields.io/projectbadger/cd6c0068935570cd9fcf297dddedb8ed/raw/coverage.json)
 
 This program enables custom claim and attribute mapping for Zitadel Actions V2 requests.
 
@@ -32,4 +32,61 @@ make run-dev
 
 ## Usage
 
+Run the program with `/path/to/zitadel-actions-roles -config /path/to/config.yml`
 
+Add claims and/pr attributes as defined in config.yml.
+
+### Config
+
+Example config:
+
+```yaml
+log:
+    output: stdout
+    format: json
+    level: debug
+server:
+    http:
+        ip: 0.0.0.0
+        port: "9072"
+    https:
+        ip: 0.0.0.0
+        port: "9073"
+        tls:
+          use_tls: true
+          certificate: /tmp/cert.crt
+          private_key: /tmp/cert.key
+zitadel:
+    signing_key: ""
+    actions:
+        claims:
+            mappings:
+                roles:
+                    value_selector: "userinfo.org_roles"
+                groups:
+                    value_selector: "userinfo.org_roles"
+                picture:
+                    value_selector: "userinfo.picture"
+                displayPicture:
+                    value_selector: "userinfo.picture"
+                testClaim:
+                    value: "test value" # Static value
+                conditional:
+                    value: "conditional value"
+                    conditions:
+                        - application.client_id: "360598947279994881" # only for a specific client ID
+        saml_attributes:
+            mappings:
+                eduPersonPrincipalName:
+                    value_selector: "user.preferred_login_name"
+                givenName:
+                    value_selector: "user_grants.Example.first_name"
+                sn:
+                    value_selector: "user_grants.Example.last_name"
+                Roles:
+                    value_selector: "user_grants.Example.roles"
+                schacHomeOrganization:
+                    value_selector: "user_grants.Example.org_name"
+                picture:
+                    value_selector: "user_grants.Example.avatar_url"
+```
