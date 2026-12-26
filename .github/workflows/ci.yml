@@ -252,8 +252,8 @@ jobs:
 
           # 2. Copy binary, config, and service files
           cp "${{ env.PROJECT_NAME }}-linux-${{ matrix.platform_arch }}" "${PKG_DIR}/usr/local/bin/${{ env.PROJECT_NAME }}"
-          cp config.yml "${PKG_DIR}/etc/${{ env.PROJECT_NAME }}/config.yml"
-          cp "${{ env.PROJECT_NAME }}.service" "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
+          cp scripts/files/config.example.yml "${PKG_DIR}/etc/${{ env.PROJECT_NAME }}/config.yml"
+          cp "scripts/files/${{ env.PROJECT_NAME }}.service" "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
 
           # 3. Set strict file permissions
           chmod 755 "${PKG_DIR}/usr/local/bin/${{ env.PROJECT_NAME }}"
@@ -267,8 +267,8 @@ jobs:
           Section: utils
           Priority: optional
           Architecture: ${{ matrix.platform_arch }}
-          Maintainer: DevOps Team <devops@example.com>
-          Description: My custom background service
+          Maintainer: ${{ github.repository_owner }} <${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com>
+          Description: Zitadel Actions - Roles is a Zitadel actions v2 microservice server that remaps claims for custom functionality
           EOF
 
           # 5. Protect config.yml from being overwritten on upgrade
