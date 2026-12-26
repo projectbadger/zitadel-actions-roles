@@ -214,7 +214,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [build-packages]
     container:
-      image: debian:bookworm-slim
+      image: debian:trixie-slim
     strategy:
       matrix:
         platform_arch: ['amd64', 'arm64']
@@ -319,7 +319,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [build-deb]
     container:
-      image: debian:bookworm-slim
+      image: debian:trixie
     steps:
       - name: Download DEB artifacts
         uses: actions/download-artifact@v4
