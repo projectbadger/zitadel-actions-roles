@@ -105,6 +105,7 @@ jobs:
 
       - name: Build RPM package
         run: |
+          WORKSPACE_DIR="$PWD"
           chmod +x zitadel-actions-roles-*
           cp scripts/files/zitadel_actions_roles.spec .
 
@@ -125,7 +126,7 @@ jobs:
           echo "PATCH=$PATCH"
 
           RPM_TOPDIR="$HOME/rpmbuild"
-          mkdir -p rpms "$RPM_TOPDIR"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+          mkdir -p "$WORKSPACE_DIR/rpms" "$RPM_TOPDIR"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
           cp -rva ./* "$RPM_TOPDIR/SOURCES/"
           cd "$RPM_TOPDIR"
 
@@ -148,7 +149,7 @@ jobs:
               "$SPEC_FILE"
           done
 
-          find "$RPM_TOPDIR/RPMS" -type f -iname "*.rpm" -exec cp {} "${{ github.workspace }}/rpms/" \;
+          find "$RPM_TOPDIR/RPMS" -type f -iname "*.rpm" -exec cp {} "$WORKSPACE_DIR/rpms/" \;
 
       - name: Upload RPM artifacts
         uses: actions/upload-artifact@v4
