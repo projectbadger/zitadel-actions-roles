@@ -289,9 +289,9 @@ jobs:
           getent passwd ${{ env.PROJECT_NAME}} >/dev/null || \
             useradd -r -g ${{ env.PROJECT_NAME}} -d /etc/${{ env.PROJECT_NAME}} -s /sbin/nologin \
             -c "Zitadel service account" ${{ env.PROJECT_NAME}}
-          if [ -d /usr/lib/systemd/system ]; then systemctl daemon-reload; fi
-          if [ -d /usr/lib/systemd/system ]; then  systemctl enable ${{ env.PROJECT_NAME }}.service; fi
-          if [ -d /usr/lib/systemd/system ]; then systemctl restart ${{ env.PROJECT_NAME }}.service; fi
+          if [ -d /usr/lib/systemd/system ]; then which systemctl && systemctl daemon-reload; fi
+          if [ -d /usr/lib/systemd/system ]; then which systemctl && systemctl enable ${{ env.PROJECT_NAME }}.service; fi
+          if [ -d /usr/lib/systemd/system ]; then which systemctl && systemctl restart ${{ env.PROJECT_NAME }}.service; fi
           EOF
           chmod 755 "${PKG_DIR}/DEBIAN/postinst"
 
@@ -300,8 +300,8 @@ jobs:
           #!/bin/sh
           set -e
           if [ "\$1" = "remove" ]; then
-            if [ -d /run/systemd/system ]; then /run/systemd/system && systemctl stop ${{ env.PROJECT_NAME }}.service; fi
-            if [ -d /run/systemd/system ]; then systemctl disable ${{ env.PROJECT_NAME }}.service; fi
+            if [ -d /run/systemd/system ]; then which systemctl && systemctl stop ${{ env.PROJECT_NAME }}.service; fi
+            if [ -d /run/systemd/system ]; then which systemctl && systemctl disable ${{ env.PROJECT_NAME }}.service; fi
           fi
           EOF
           chmod 755 "${PKG_DIR}/DEBIAN/prerm"
