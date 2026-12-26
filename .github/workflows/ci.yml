@@ -108,7 +108,6 @@ jobs:
           chmod +x zitadel-actions-roles-*
           cp scripts/files/zitadel_actions_roles.spec .
 
-          # Določanje verzije iz oznake (tag) ali zadnjega commita
           if [[ "${{ github.ref }}" != refs/tags/* ]]; then
             VERSION="$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v*\([0-9\.]*\).*/\1/g' || echo '0.0.1')"
             PATCH="$(git describe --tags 2>/dev/null | cut -d"-" -f2 | tr - _ || echo '1')"
