@@ -1,0 +1,24 @@
+log:
+    output: stdout
+    format: json
+    level: debug
+server:
+    http:
+        ip: 127.0.0.1
+        port: "9072"
+    https:
+        ip: 127.0.0.1
+        port: "3443"
+        tls:
+            use_tls: false
+            certificate: ""
+            ca_certificate: ""
+            private_key: ""
+zitadel:
+    signing_key: ""
+    actions:
+        claims:
+            mappings:
+                roles:
+                    value_selector: "userinfo.org_roles"
+        saml_attributes: {}

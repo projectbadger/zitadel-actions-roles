@@ -1,0 +1,19 @@
+[Unit]
+Description=__DESCRIPTION__
+After=network.target
+
+[Service]
+Type=simple
+User=__SERVICE_USER__
+Group=__SERVICE_GROUP__
+ExecStart=__BIN_FILE__ \
+	-config __CONFIG_FILE__
+
+TimeoutStopSec=30
+Restart=always
+RestartSec=30
+StandardOutput=syslog
+StandardError=syslog
+
+[Install]
+WantedBy=multi-user.target
