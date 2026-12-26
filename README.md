@@ -19,9 +19,9 @@ Validating request signatures
 
 ```sh
 # Build binary for the current platform
-go tool gobuildtools -build-one -build-path cmd/server
+go tool gobuildtools -build-one -build-path cmd/server/main.go
 # Build binary for all supported platforms
-go tool gobuildtools -clean -log-level debug -build-all -build-path cmd/server
+go tool gobuildtools -clean -log-level debug -build-all -build-path cmd/server/main.go
 ```
 
 ## Run server
@@ -34,7 +34,7 @@ go run ./cmd/server -config ./scripts/files/config.example.yml
 
 Run the program with `/path/to/zitadel-actions-roles -config /path/to/config.yml`
 
-Add claims and/pr attributes as defined in config.yml.
+Add claims and/or attributes as defined in config.yml.
 
 ### Config
 
@@ -90,3 +90,6 @@ zitadel:
                 picture:
                     value_selector: "user_grants.Example.avatar_url"
 ```
+
+#### Claims
+
