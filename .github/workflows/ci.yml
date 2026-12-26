@@ -243,6 +243,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.VERSION }}
         run: |
           PKG_DIR="${{ env.PROJECT_NAME }}_${VERSION}_${{ matrix.platform_arch }}"
+          PKG_DESC="Zitadel Actions - Roles is a Zitadel actions v2 microservice server that remaps claims for custom functionality"
 
           # 1. Create standard Debian directory layout
           mkdir -p "${PKG_DIR}/DEBIAN"
@@ -254,6 +255,12 @@ jobs:
           cp "${{ env.PROJECT_NAME }}-linux-${{ matrix.platform_arch }}" "${PKG_DIR}/usr/local/bin/${{ env.PROJECT_NAME }}"
           cp scripts/files/config.example.yml "${PKG_DIR}/etc/${{ env.PROJECT_NAME }}/config.yml"
           cp "scripts/files/${{ env.PROJECT_NAME }}.service" "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
+
+          sed -i 's*__CONFIG_FILE__*/etc/${{ env.PROJECT_NAME }}/config.yml*' "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
+          sed -i 's*__BIN_FILE__*/usr/bin/${{ env.PROJECT_NAME }}*' "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
+          sed -i "s*__DESCRIPTION__*${PKG_DESC}*" "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
+          sed -i 's*__SERVICE_USER__*${{ env.PROJECT_NAME }}*' "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
+          sed -i 's*__SERVICE_GROUP__*${{ env.PROJECT_NAME }}*' "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
 
           # 3. Set strict file permissions
           chmod 755 "${PKG_DIR}/usr/local/bin/${{ env.PROJECT_NAME }}"
@@ -268,7 +275,7 @@ jobs:
           Priority: optional
           Architecture: ${{ matrix.platform_arch }}
           Maintainer: ${{ github.repository_owner }} <${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com>
-          Description: Zitadel Actions - Roles is a Zitadel actions v2 microservice server that remaps claims for custom functionality
+          Description: ${PKG_DESC}
           EOF
 
           # 5. Protect config.yml from being overwritten on upgrade
