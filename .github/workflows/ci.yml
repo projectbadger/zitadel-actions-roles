@@ -247,12 +247,12 @@ jobs:
 
           # 1. Create standard Debian directory layout
           mkdir -p "${PKG_DIR}/DEBIAN"
-          mkdir -p "${PKG_DIR}/usr/local/bin"
+          mkdir -p "${PKG_DIR}/usr/bin"
           mkdir -p "${PKG_DIR}/etc/${{ env.PROJECT_NAME }}"
           mkdir -p "${PKG_DIR}/etc/systemd/system"
 
           # 2. Copy binary, config, and service files
-          cp "${{ env.PROJECT_NAME }}-linux-${{ matrix.platform_arch }}" "${PKG_DIR}/usr/local/bin/${{ env.PROJECT_NAME }}"
+          cp "${{ env.PROJECT_NAME }}-linux-${{ matrix.platform_arch }}" "${PKG_DIR}/usr/bin/${{ env.PROJECT_NAME }}"
           cp scripts/files/config.example.yml "${PKG_DIR}/etc/${{ env.PROJECT_NAME }}/config.yml"
           cp "scripts/files/${{ env.PROJECT_NAME }}.service" "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
 
@@ -263,7 +263,7 @@ jobs:
           sed -i 's*__SERVICE_GROUP__*${{ env.PROJECT_NAME }}*' "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
 
           # 3. Set strict file permissions
-          chmod 755 "${PKG_DIR}/usr/local/bin/${{ env.PROJECT_NAME }}"
+          chmod 755 "${PKG_DIR}/usr/bin/${{ env.PROJECT_NAME }}"
           chmod 640 "${PKG_DIR}/etc/${{ env.PROJECT_NAME }}/config.yml"
           chmod 644 "${PKG_DIR}/etc/systemd/system/${{ env.PROJECT_NAME }}.service"
 
@@ -326,8 +326,9 @@ jobs:
 
       - name: Install and verify DEB
         run: |
-          for deb in ./debs/*.deb; do
-            apt install -y "$deb"
+          for deb in ./debs/*amd64.deb; do
+            ls -lh $deb
+            apt -o Debug::pkgProblemResolver=true install -y "$deb"
           done
           test -f /usr/bin/${{ env.PROJECT_NAME }}
           ls -lh /usr/bin/${{ env.PROJECT_NAME }}
