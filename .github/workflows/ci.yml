@@ -285,13 +285,20 @@ jobs:
           cat <<EOF > "${PKG_DIR}/DEBIAN/postinst"
           #!/bin/sh
           set -e
-          getent group ${{ env.PROJECT_NAME}} >/dev/null || groupadd -r ${{ env.PROJECT_NAME}}
-          getent passwd ${{ env.PROJECT_NAME}} >/dev/null || \
-            useradd -r -g ${{ env.PROJECT_NAME}} -d /etc/${{ env.PROJECT_NAME}} -s /sbin/nologin \
-            -c "Zitadel service account" ${{ env.PROJECT_NAME}}
-          if [ -d /usr/lib/systemd/system ]; then which systemctl && systemctl daemon-reload; fi
-          if [ -d /usr/lib/systemd/system ]; then which systemctl && systemctl enable ${{ env.PROJECT_NAME }}.service; fi
-          if [ -d /usr/lib/systemd/system ]; then which systemctl && systemctl restart ${{ env.PROJECT_NAME }}.service; fi
+
+          getent group zitadel-actions-roles >/dev/null || groupadd -r zitadel-actions-roles
+          getent passwd zitadel-actions-roles >/dev/null || useradd -r -g zitadel-actions-roles -d /etc/zitadel-actions-roles -s /sbin/nologin -c "Zitadel service account" zitadel-actions-roles
+
+          if command -v systemctl >/dev/null 2>&1; then
+              # Enabling works offline/in containers without a running systemd daemon
+              systemctl enable zitadel-actions-roles.service || true
+
+              # Only reload and restart if systemd is actually running (PID 1)
+              if [ -d /run/systemd/system ]; then
+                  systemctl daemon-reload
+                  systemctl restart zitadel-actions-roles.service
+              fi
+          fi
           EOF
           chmod 755 "${PKG_DIR}/DEBIAN/postinst"
 
