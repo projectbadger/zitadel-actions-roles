@@ -31,7 +31,7 @@ jobs:
           go test ./pkg/... -coverprofile=cover.profile
           COVERAGE=$(go tool cover -func=cover.profile | grep total: | awk '{print $3}' | sed 's/%//')
           echo "COVERAGE=$COVERAGE" >> $GITHUB_ENV
-          go install https://github.com/boumenot/gocover-cobertura@latest
+          go install github.com/boumenot/gocover-cobertura@latest
           gocover-cobertura < cover.profile > coverage.xml
 
       - name: Update Coverage Badge Gist
