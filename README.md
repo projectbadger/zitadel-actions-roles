@@ -19,15 +19,15 @@ Validating request signatures
 
 ```sh
 # Build binary for the current platform
-make buildone
-# Build binary for al supported platforms
-make build
+go tool gobuildtools -build-one
+# Build binary for all supported platforms
+go tool gobuildtools -clean -log-level debug -build-all
 ```
 
 ## Run server
 
 ```sh
-make run-dev
+go run ./cmd/server -config ./scripts/files/config.example.yml
 ```
 
 ## Usage
