@@ -96,7 +96,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install RPM build tools
-        run: dnf install -y rpm-build rpmdevtools git
+        run: dnf clean all && dnf install -y rpm-build git
 
       - name: Download binaries
         uses: actions/download-artifact@v4
