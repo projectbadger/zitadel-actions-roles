@@ -19,9 +19,9 @@ Validating request signatures
 
 ```sh
 # Build binary for the current platform
-go tool gobuildtools -build-one
+go tool gobuildtools -build-one -build-path cmd/server
 # Build binary for all supported platforms
-go tool gobuildtools -clean -log-level debug -build-all
+go tool gobuildtools -clean -log-level debug -build-all -build-path cmd/server
 ```
 
 ## Run server
