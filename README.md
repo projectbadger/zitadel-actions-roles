@@ -1,6 +1,6 @@
 # Zitadel Actions - Roles
 
-![Coverage](https://shields.io/projectbadger/cd6c0068935570cd9fcf297dddedb8ed/raw/coverage.json)
+![Coverage](https://shields.io)
 
 This program enables custom claim and attribute mapping for Zitadel Actions V2 requests.
 
