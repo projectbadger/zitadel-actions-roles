@@ -210,8 +210,11 @@ jobs:
           test -f /usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service
           cat /usr/lib/systemd/system/${{ env.PROJECT_NAME }}.service
 
-  build-and-package:
+  build-deb:
     runs-on: ubuntu-latest
+    needs: [build-packages]
+    container:
+      image: debian:bookworm-slim
     strategy:
       matrix:
         platform_arch: ['amd64', 'arm64']
