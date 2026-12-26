@@ -29,9 +29,23 @@ jobs:
       - name: Run tests and generate coverage
         run: |
           go test ./pkg/... -coverprofile=cover.profile
-          go tool cover -func=cover.profile
-          go install github.com/boumenot/gocover-cobertura@latest
+          COVERAGE=$(go tool cover -func=cover.profile | grep total: | awk '{print $3}' | sed 's/%//')
+          echo "COVERAGE=$COVERAGE" >> $GITHUB_ENV
+          go install https://github.com/boumenot/gocover-cobertura@latest
           gocover-cobertura < cover.profile > coverage.xml
+
+      - name: Update Coverage Badge Gist
+        if: github.ref == 'refs/heads/main'
+        uses: schneegans/dynamic-badges-action@v1.7.0
+        with:
+          auth: ${{ secrets.GIST_SECRET }}
+          gistID: zitadel-actions-roles-coverage
+          filename: coverage.json
+          label: coverage
+          message: ${{ env.COVERAGE }}%
+          valColorRange: ${{ env.COVERAGE }}
+          minColorRange: 50
+          maxColorRange: 90
 
       - name: Upload coverage report
         uses: actions/upload-artifact@v4

@@ -1,8 +1,8 @@
 # Zitadel Actions - Roles
 
-![release](https://github.com/projectbadger/zitadel-actions-roles/-/badges/release.svg)
-![coverage](https://github.com/projectbadger/zitadel-actions-roles/badges/main/coverage.svg)
-![pipeline](https://github.com/projectbadger/zitadel-actions-roles/badges/main/pipeline.svg?ignore_skipped=true)
+![Coverage](https://shields.io<YOUR_GITHUB_USER>/<YOUR_GIST_ID>/raw/coverage.json)
+
+This program enables custom claim and attribute mapping for Zitadel Actions V2 requests.
 
 ## Sources
 
@@ -29,3 +29,7 @@ make build
 ```sh
 make run-dev
 ```
+
+## Usage
+
+
